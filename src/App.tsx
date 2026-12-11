@@ -249,7 +249,7 @@ function Home({ go }: { go: Go }) {
           <div className="teacher-b">
             <span className="tcard-eyebrow">Step By Step Academy</span>
             <b>مستر عبدالرحمن علي</b>
-            <span>مدرس لغة إنجليزية · من التأسيس للـ٣ إعدادي</span>
+            <span>مدرس لغة إنجليزية <bdi className="role-en" dir="ltr">· From scratch to fluency</bdi></span>
             <a className="tcard-num" href={`tel:${phone.tel}`} dir="ltr">{phone.display}</a>
           </div>
           <div className="tcard-btns">
@@ -441,7 +441,7 @@ function Contact({ go }: { go: Go }) {
       <div className="card" style={{ padding: 18, marginTop: 12, textAlign: 'center' }}>
         <img src={portrait} alt="مستر عبدالرحمن" style={{ width: 92, height: 92, borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--gold)' }} />
         <div style={{ fontSize: 17, fontWeight: 900, color: 'var(--navy)', marginTop: 10 }}>مستر عبدالرحمن علي</div>
-        <div style={{ fontSize: 12.5, color: 'var(--muted)', fontWeight: 700 }}>مدرس لغة إنجليزية · من التأسيس للـ٣ إعدادي</div>
+        <div style={{ fontSize: 12.5, color: 'var(--muted)', fontWeight: 700 }}>مدرس لغة إنجليزية <bdi className="role-en" dir="ltr">· From scratch to fluency</bdi></div>
         <div className="num" dir="ltr" style={{ fontSize: 24, fontWeight: 900, color: 'var(--navy)', margin: '14px 0 4px', letterSpacing: '.02em' }}>{phone.display}</div>
         <div style={{ fontSize: 11.5, color: 'var(--soft)', fontWeight: 700, marginBottom: 14 }}>واتساب ومكالمات</div>
         <div style={{ display: 'flex', gap: 9, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -475,7 +475,7 @@ function About({ go }: { go: Go }) {
         <img src={portraitFull} alt="مستر عبدالرحمن" />
         <div className="teacher-b">
           <b>مستر عبدالرحمن علي</b>
-          <span>مدرس لغة إنجليزية · من التأسيس للـ٣ إعدادي</span>
+          <span>مدرس لغة إنجليزية <bdi className="role-en" dir="ltr">· From scratch to fluency</bdi></span>
           <div className="tags"><span className="tag">شرح خطوة بخطوة</span><span className="tag g">فيديوهات على يوتيوب</span><span className="tag">متابعة على واتساب</span></div>
         </div>
       </div>
