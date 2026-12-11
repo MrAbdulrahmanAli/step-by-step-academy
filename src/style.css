@@ -773,3 +773,6 @@ button.yt-card{width:100%;font-family:inherit;padding:0;text-align:start;cursor:
 .sfoot-tag { display: block; font-style: normal; font-size: 10px; font-weight: 900; color: var(--gold); letter-spacing: .05em; margin-top: 2px; }
 .tag-emoji { font-size: 1.15em; line-height: 1; }
 @media (max-width: 520px) { .sh-tag { font-size: 7.5px; } }
+
+/* سطر الوظيفة في كارت المستر: العربي وبعده الإنجليزي من غير ما الكلمة تتقطع. */
+.role-en { white-space: nowrap; }
