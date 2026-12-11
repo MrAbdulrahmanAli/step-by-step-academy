@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { OrderOnWhatsApp } from './order';
-import { grades, phone, groupInvites, socials } from './data';
+import { grades, phone, groupInvites, socials, gradePasswords } from './data';
 import type { Grade, Lesson } from './data';
 import lockup from './img/1-lockup.jpg';
 import banner from './img/2-hero-banner.png';
@@ -54,6 +54,7 @@ function Icon({ n, size = 18 }: { n: string; size?: number }) {
     cap: <><path d="M12 4.2l9 4.4-9 4.4-9-4.4z" /><path d="M6.6 10.8v5.1c0 1.7 2.4 3 5.4 3s5.4-1.3 5.4-3v-5.1" /></>,
     user: <><circle cx="12" cy="8" r="3.6" /><path d="M4.6 20.4c0-3.8 3.3-6.3 7.4-6.3s7.4 2.5 7.4 6.3" /></>,
     cash: <><rect x="2.6" y="6" width="18.8" height="12" rx="2.2" /><circle cx="12" cy="12" r="2.6" /></>,
+    lock: <><rect x="4.4" y="10.4" width="15.2" height="10.2" rx="2.4" /><path d="M8.2 10.4V7.8a3.8 3.8 0 0 1 7.6 0v2.6" /><path d="M12 14.6v2.2" /></>,
     arrow: <><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></>,
   };
   return (
@@ -521,7 +522,65 @@ function LessonRows({ grade, lessons, go }: { grade: Grade; lessons: Lesson[]; g
   );
 }
 
-function GradePage({ grade, go }: { grade: Grade; go: Go }) {
+/* ------------------------------- grade gate -------------------------------- */
+
+// قفل الصف: الطالب بيكتب باسورد صفه مرة واحدة، وبيفضل مفتوح على جهازه هو بس.
+const gradeKey = (id: string) => `sbs-grade-${id}`;
+
+function isGradeOpen(id: string): boolean {
+  try { return localStorage.getItem(gradeKey(id)) === '1'; } catch (e) { return false; }
+}
+
+function openGrade(id: string) {
+  try { localStorage.setItem(gradeKey(id), '1'); } catch (e) { /* ignore */ }
+}
+
+function closeGrade(id: string) {
+  try { localStorage.removeItem(gradeKey(id)); } catch (e) { /* ignore */ }
+}
+
+function GradeLock({ grade, go, onOpen }: { grade: Grade; go: Go; onOpen: () => void }) {
+  const [pw, setPw] = useState('');
+  const [err, setErr] = useState(false);
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const want = (gradePasswords[grade.id] || '').trim().toLowerCase();
+    if (pw.trim().toLowerCase() === want) {
+      openGrade(grade.id);
+      setErr(false);
+      setPw('');
+      onOpen();
+    } else {
+      setErr(true);
+    }
+  }
+  return (
+    <div className="page" style={{ maxWidth: 460 }}>
+      <div className="sbs-lock">
+        <div className="sbs-lock-ico" style={{ color: grade.accent }}><Icon n="lock" size={22} /></div>
+        <b>{grade.label}</b>
+        <span>الصف ده لطلبة {grade.label} بس. اكتب باسورد الصف وهيفضل مفتوح على جهازك.</span>
+        <form className="sbs-lock-form" onSubmit={submit}>
+          <input
+            type="password"
+            value={pw}
+            onChange={(e) => { setPw(e.target.value); setErr(false); }}
+            placeholder="باسورد الصف"
+            dir="ltr"
+            autoComplete="off"
+            spellCheck={false}
+            aria-label="باسورد الصف"
+          />
+          <button type="submit" className="btn-gold">دخول</button>
+        </form>
+        {err ? <em className="sbs-lock-err">الباسورد غلط، جرّب تاني.</em> : null}
+      </div>
+      <button type="button" onClick={() => go({ k: 'courses' })} className="sbs-back">رجوع للكورسات</button>
+    </div>
+  );
+}
+
+function GradePage({ grade, go, onLock }: { grade: Grade; go: Go; onLock: () => void }) {
   const units = gradeUnits(grade);
   const unitless = unitlessLessons(grade);
   // صفوف المدرسة بتتعرض بكروت وحدات دايمًا، حتى لو مفيش وحدات: الدروس اللي من غير وحدة بتاخد كارت واحد.
@@ -567,17 +626,18 @@ function GradePage({ grade, go }: { grade: Grade; go: Go }) {
             <LessonRows grade={grade} lessons={grade.lessons} go={go} />
           </div>
         )}
+        <button type="button" className="sbs-lockout" onClick={() => { closeGrade(grade.id); onLock(); }}>تسجيل الخروج من الصف</button>
       </div>
     </div>
   );
 }
 
-function UnitLessonsPage({ grade, u, go }: { grade: Grade; u: number; go: Go }) {
+function UnitLessonsPage({ grade, u, go, onLock }: { grade: Grade; u: number; go: Go; onLock: () => void }) {
   const units = gradeUnits(grade);
   const unitless = unitlessLessons(grade);
   const isFallback = u >= units.length;
   const unit = isFallback ? null : units[u];
-  if (!unit && !isFallback) return <GradePage grade={grade} go={go} />;
+  if (!unit && !isFallback) return <GradePage grade={grade} go={go} onLock={onLock} />;
   const lessons = unit ? unit.lessons : unitless;
   const name = unit ? unit.name : 'دروس من غير وحدة';
   const accent = unit ? grade.accent : '#8a97a8';
@@ -698,7 +758,7 @@ function parseHash(): View {
   return { k: 'home' };
 }
 
-function Screen({ view, go }: { view: View; go: Go }) {
+function Screen({ view, go, onOpen, onLock }: { view: View; go: Go; onOpen: () => void; onLock: () => void }) {
   if (view.k === 'home') return <Home go={go} />;
   if (view.k === 'about') return <About go={go} />;
   if (view.k === 'courses') return <Courses go={go} />;
@@ -707,15 +767,19 @@ function Screen({ view, go }: { view: View; go: Go }) {
   if (view.k === 'contact') return <Contact go={go} />;
   const grade = gradeById(view.id);
   if (!grade) return <Home go={go} />;
-  if (view.k === 'grade') return <GradePage grade={grade} go={go} />;
-  if (view.k === 'unitlessons') return <UnitLessonsPage grade={grade} u={view.u} go={go} />;
+  // الصف مقفول لحد ما الطالب يكتب باسورد الصف. القفل بيغطي الوحدات والدروس كمان.
+  if (!isGradeOpen(grade.id)) return <GradeLock grade={grade} go={go} onOpen={onOpen} />;
+  if (view.k === 'grade') return <GradePage grade={grade} go={go} onLock={onLock} />;
+  if (view.k === 'unitlessons') return <UnitLessonsPage grade={grade} u={view.u} go={go} onLock={onLock} />;
   const lesson = grade.lessons.find((l) => l.n === view.n);
-  if (!lesson) return <GradePage grade={grade} go={go} />;
+  if (!lesson) return <GradePage grade={grade} go={go} onLock={onLock} />;
   return <LessonPage grade={grade} lesson={lesson} go={go} />;
 }
 
 export function App() {
   const [view, setView] = useState<View>(() => parseHash());
+  // بيتحرك لما صف يتفتح أو يتقفل، عشان الشاشة ترسم تاني.
+  const [, setGate] = useState(0);
   const top = useRef<HTMLDivElement>(null);
 
   const scrollTop = () => {
@@ -766,8 +830,8 @@ export function App() {
   return (
       <div className="sbs-app" ref={top}>
         <SiteHeader view={view} go={go} />
-        <Screen view={view} go={go} />
+        <Screen view={view} go={go} onOpen={() => setGate((n) => n + 1)} onLock={() => setGate((n) => n + 1)} />
         <SiteFooter go={go} />
       </div>
   );
-}
+        }
