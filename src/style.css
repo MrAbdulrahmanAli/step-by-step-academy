@@ -767,3 +767,9 @@ button.yt-card{width:100%;font-family:inherit;padding:0;text-align:start;cursor:
 .about-bio-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .about-bio-list li { position: relative; padding-inline-start: 16px; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.7; }
 .about-bio-list li::before { content: ''; position: absolute; inset-inline-start: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+/* تاجلاين الأكاديمية بالإنجليزي تحت الاسم، في الهيدر والفوتر. */
+.sh-tag { font-style: normal; font-size: 8.5px; font-weight: 900; color: var(--gold); letter-spacing: .04em; white-space: nowrap; line-height: 1.5; }
+.sfoot-tag { display: block; font-style: normal; font-size: 10px; font-weight: 900; color: var(--gold); letter-spacing: .05em; margin-top: 2px; }
+.tag-emoji { font-size: 1.15em; line-height: 1; }
+@media (max-width: 520px) { .sh-tag { font-size: 7.5px; } }
