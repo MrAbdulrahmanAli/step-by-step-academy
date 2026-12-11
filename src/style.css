@@ -774,5 +774,7 @@ button.yt-card{width:100%;font-family:inherit;padding:0;text-align:start;cursor:
 .tag-emoji { font-size: 1.15em; line-height: 1; }
 @media (max-width: 520px) { .sh-tag { font-size: 7.5px; } }
 
-/* سطر الوظيفة في كارت المستر: العربي وبعده الإنجليزي من غير ما الكلمة تتقطع. */
+/* سطر الوظيفة في كارت المستر: العربي في سطر، والإنجليزي في سطر تحته، من غير نقطة في أول السطر. */
+.role-wrap { display: block; }
+.role-wrap > span { display: block; }
 .role-en { white-space: nowrap; }
