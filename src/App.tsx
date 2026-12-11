@@ -96,6 +96,7 @@ function SiteHeader({ view, go }: { view: View; go: Go }) {
           <span className="sh-word">
             <b>Step by Step</b>
             <span>with Mr/Abdulrahman</span>
+            <em className="sh-tag">From scratch to fluency <span className="tag-emoji">🚀</span></em>
           </span>
         </button>
         <nav className="sh-nav" ref={navRef}>
@@ -158,6 +159,7 @@ function SiteFooter({ go }: { go: Go }) {
             <div>
               <b>Step By Step Academy</b>
               <span>English with Mr/Abdulrahman Ali</span>
+              <em className="sfoot-tag">From scratch to fluency <span className="tag-emoji">🚀</span></em>
             </div>
           </div>
           <div style={{ marginTop: 10, fontSize: 11.5, color: '#9db6d6', fontWeight: 700, lineHeight: 1.8 }}>
