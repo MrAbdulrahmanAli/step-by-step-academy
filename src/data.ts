@@ -151,6 +151,22 @@ export const grades: Grade[] = [
 
 // الأرقام محسوبة من البيانات نفسها، عشان الكروت متقولش رقم قديم.
 export const stats = { lessons: grades.reduce((a, g) => a + g.lessons.length, 0), grades: grades.length };
+
+// باسورد كل صف. الطالب بيكتبه مرة واحدة على جهازه ويفضل مفتوح.
+// عشان تغيّر باسورد أي صف: غيّر الكلمة اللي جنبه هنا واعمل حفظ، وخلاص.
+// خليها كلمة سهلة الكتابة على الموبايل، وحروف إنجليزي صغيرة وأرقام.
+export const gradePasswords: Record<string, string> = {
+  g1: 'prime1',
+  g2: 'prime2',
+  g3: 'prime3',
+  g4: 'prime4',
+  g5: 'prime5',
+  g6: 'prime6',
+  prep1: 'prep1',
+  prep2: 'prep2',
+  prep3: 'prep3',
+};
+
 export const phone = { display: '01095924854', tel: '+201095924854', wa: 'https://wa.me/201095924854' };
 
 // لينكات جروبات الواتساب الحقيقية، مجموعة واحدة لكل صف.
