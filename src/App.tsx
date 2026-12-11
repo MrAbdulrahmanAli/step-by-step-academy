@@ -477,6 +477,19 @@ function About({ go }: { go: Go }) {
           <div className="tags"><span className="tag">شرح خطوة بخطوة</span><span className="tag g">فيديوهات على يوتيوب</span><span className="tag">متابعة على واتساب</span></div>
         </div>
       </div>
+      <div className="card about-bio">
+        <div className="about-bio-role">معلم اللغة الإنجليزية</div>
+        <div className="about-bio-chips">
+          <span>للتأسيس</span>
+          <span>الصفوف الابتدائية</span>
+          <span>الصفوف الإعدادية</span>
+        </div>
+        <ul className="about-bio-list">
+          <li>حاصل على ليسانس اللغات والترجمة · جامعة الأزهر</li>
+          <li>حاصل على دبلوم التربية · جامعة المنوفية</li>
+          <li>خبرة ١٠ سنوات في تدريس اللغة الإنجليزية</li>
+        </ul>
+      </div>
       <div className="two">
         <div className="mini-card"><div className="ico"><Icon n="book" size={17} /></div><h3>شرح الدرس</h3><p>برجراف الدرس بالإنجليزي ومعاه ترجمته بالعربي في كل الدروس، وكلمات الدرس في الصفوف الابتدائية.</p></div>
         <div className="mini-card"><div className="ico"><Icon n="cal" size={17} /></div><h3>صفحات الكتاب</h3><p>صفحات كتاب الشرح مصورة وموجودة كاملة في صفحة كل صف.</p></div>
