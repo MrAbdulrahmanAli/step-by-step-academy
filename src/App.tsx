@@ -6,7 +6,7 @@ import { scans } from './scans';
 import lockup from './photos/lockup.jpg';
 import banner from './photos/hero-banner.png';
 import portrait from './photos/portrait.png';
-import portraitCard from './photos/portrait-card.png';
+import portraitFull from './photos/portrait-full.jpg';
 import g1WordsPoster from './photos/g1-u1-words-poster.jpg';
 import g1SentencesPoster from './photos/g1-u1-sentences-poster.jpg';
 import g1U2WordsPoster from './photos/g1-u2-words-poster.jpg';
@@ -297,7 +297,7 @@ function Home({ go }: { go: Go }) {
 
       <div className="sec">
         <div className="card teacher tcard">
-          <img src={portraitCard} alt="مستر عبدالرحمن" />
+          <img src={portraitFull} alt="مستر عبدالرحمن" />
           <div className="teacher-b">
             <span className="tcard-eyebrow">Step By Step Academy</span>
             <b>مستر عبدالرحمن علي</b>
@@ -801,7 +801,7 @@ function About({ go }: { go: Go }) {
         <p>Step By Step Academy · شرح إنجليزي خطوة بخطوة، من الثالث الابتدائي للثالث الإعدادي.</p>
       </div>
       <div className="card teacher" style={{ marginTop: 12 }}>
-        <img src={portraitCard} alt="مستر عبدالرحمن" />
+        <img src={portraitFull} alt="مستر عبدالرحمن" />
         <div className="teacher-b">
           <b>مستر عبدالرحمن علي</b>
           <span>مدرس لغة إنجليزية · ابتدائي وإعدادي</span>
