@@ -356,13 +356,6 @@ function Home({ go }: { go: Go }) {
         </div>
       </div>
 
-      <div className="sec">
-        <div className="home-h">نتائج طلابنا</div>
-        <div className="home-results">
-          <span className="soon-chip">قريب</span>
-          <span>فرحنا بتقدّمهم، وجدول النتائج هينزل هنا أول ما يجهز.</span>
-        </div>
-      </div>
     </div>
   );
 }
