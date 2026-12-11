@@ -161,7 +161,7 @@ function SiteFooter({ go }: { go: Go }) {
             </div>
           </div>
           <div style={{ marginTop: 10, fontSize: 11.5, color: '#9db6d6', fontWeight: 700, lineHeight: 1.8 }}>
-            شرح بسيط وأمثلة وتدريبات · من الصف الثالث الابتدائي للثالث الإعدادي
+            شرح بسيط وأمثلة وتدريبات · من التأسيس للـ٣ إعدادي
           </div>
           <SocialRow />
         </div>
@@ -236,7 +236,7 @@ function Home({ go }: { go: Go }) {
           </button>
           <button type="button" className="hero-feat" onClick={() => go({ k: 'courses' })} aria-label="All Grades">
             <i><Icon n="cap" size={17} /></i>
-            <div><b>All Grades</b><span>(1st Primary - 3rd Prep)</span></div>
+            <div><b>All Grades</b><span>(Foundation - 3rd Prep)</span></div>
           </button>
         </div>
       </div>
@@ -247,7 +247,7 @@ function Home({ go }: { go: Go }) {
           <div className="teacher-b">
             <span className="tcard-eyebrow">Step By Step Academy</span>
             <b>مستر عبدالرحمن علي</b>
-            <span>مدرس لغة إنجليزية · ابتدائي وإعدادي</span>
+            <span>مدرس لغة إنجليزية · من التأسيس للـ٣ إعدادي</span>
             <a className="tcard-num" href={`tel:${phone.tel}`} dir="ltr">{phone.display}</a>
           </div>
           <div className="tcard-btns">
@@ -309,11 +309,11 @@ function Courses({ go }: { go: Go }) {
     <div className="page" style={{ maxWidth: 1160, paddingTop: 16 }}>
       <div className="hero-sm">
         <h1>الكورسات</h1>
-        <p>تسع مراحل، وست وحدات لكل صف. اختار صفك وافتح الوحدة اللي عايزها.</p>
+        <p>من التأسيس للـ٣ إعدادي: تسع مراحل وتأسيس فونيكس، وست وحدات لكل صف. اختار صفك وافتح الوحدة اللي عايزها.</p>
       </div>
       <div className="sec-h" style={{ marginTop: 16 }}>
         <div><div className="eyebrow">All grades</div><h2>الصفوف</h2></div>
-        <p className="sp">ابتدائي وإعدادي · الترم التاني</p>
+        <p className="sp">تأسيس · ابتدائي · إعدادي</p>
       </div>
       <GradeGrid go={go} vivid />
     </div>
@@ -439,7 +439,7 @@ function Contact({ go }: { go: Go }) {
       <div className="card" style={{ padding: 18, marginTop: 12, textAlign: 'center' }}>
         <img src={portrait} alt="مستر عبدالرحمن" style={{ width: 92, height: 92, borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--gold)' }} />
         <div style={{ fontSize: 17, fontWeight: 900, color: 'var(--navy)', marginTop: 10 }}>مستر عبدالرحمن علي</div>
-        <div style={{ fontSize: 12.5, color: 'var(--muted)', fontWeight: 700 }}>مدرس لغة إنجليزية · ابتدائي وإعدادي</div>
+        <div style={{ fontSize: 12.5, color: 'var(--muted)', fontWeight: 700 }}>مدرس لغة إنجليزية · من التأسيس للـ٣ إعدادي</div>
         <div className="num" dir="ltr" style={{ fontSize: 24, fontWeight: 900, color: 'var(--navy)', margin: '14px 0 4px', letterSpacing: '.02em' }}>{phone.display}</div>
         <div style={{ fontSize: 11.5, color: 'var(--soft)', fontWeight: 700, marginBottom: 14 }}>واتساب ومكالمات</div>
         <div style={{ display: 'flex', gap: 9, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -467,13 +467,13 @@ function About({ go }: { go: Go }) {
     <div className="page" style={{ maxWidth: 860 }}>
       <div className="hero-sm">
         <h1>About Us</h1>
-        <p>Step By Step Academy · شرح إنجليزي خطوة بخطوة، من الثالث الابتدائي للثالث الإعدادي.</p>
+        <p>Step By Step Academy · شرح إنجليزي خطوة بخطوة، من التأسيس للـ٣ إعدادي.</p>
       </div>
       <div className="card teacher" style={{ marginTop: 12 }}>
         <img src={portraitFull} alt="مستر عبدالرحمن" />
         <div className="teacher-b">
           <b>مستر عبدالرحمن علي</b>
-          <span>مدرس لغة إنجليزية · ابتدائي وإعدادي</span>
+          <span>مدرس لغة إنجليزية · من التأسيس للـ٣ إعدادي</span>
           <div className="tags"><span className="tag">شرح خطوة بخطوة</span><span className="tag g">فيديوهات على يوتيوب</span><span className="tag">متابعة على واتساب</span></div>
         </div>
       </div>
@@ -489,11 +489,6 @@ function About({ go }: { go: Go }) {
           <li>حاصل على دبلوم التربية · جامعة المنوفية</li>
           <li>خبرة ١٠ سنوات في تدريس اللغة الإنجليزية</li>
         </ul>
-      </div>
-      <div className="two">
-        <div className="mini-card"><div className="ico"><Icon n="book" size={17} /></div><h3>شرح الدرس</h3><p>برجراف الدرس بالإنجليزي ومعاه ترجمته بالعربي في كل الدروس، وكلمات الدرس في الصفوف الابتدائية.</p></div>
-        <div className="mini-card"><div className="ico"><Icon n="cal" size={17} /></div><h3>صفحات الكتاب</h3><p>صفحات كتاب الشرح مصورة وموجودة كاملة في صفحة كل صف.</p></div>
-        <div className="mini-card"><div className="ico"><Icon n="check" size={17} /></div><h3>فيديو على يوتيوب</h3><p>فيديوهات الصف الخامس على يوتيوب، والكارت بيفتح الفيديو في تاب جديد.</p></div>
       </div>
       <button type="button" onClick={() => go({ k: 'courses' })} className="sbs-back">شوف الصفوف والدروس</button>
     </div>
@@ -847,4 +842,4 @@ export function App() {
         <SiteFooter go={go} />
       </div>
   );
-        }
+}
