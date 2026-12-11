@@ -758,3 +758,12 @@ button.yt-card{width:100%;font-family:inherit;padding:0;text-align:start;cursor:
 .sbs-lock-err { font-size: 12px; font-weight: 800; color: #b3261e; font-style: normal; }
 .sbs-lockout { display: block; width: calc(100% - 12px); margin: 6px 6px 12px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--muted); font-size: 12px; font-weight: 900; font-family: inherit; cursor: pointer; }
 .sbs-lockout:hover { color: var(--navy); border-color: #cfdaea; }
+
+/* نبذة المستر في صفحة About، بكلامه هو. */
+.about-bio { padding: 16px 18px 18px; margin-top: 12px; }
+.about-bio-role { font-size: 15px; font-weight: 900; color: var(--navy); }
+.about-bio-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.about-bio-chips span { font-size: 11.5px; font-weight: 800; color: var(--navy); background: #f2f6fc; border: 1px solid var(--line); border-radius: 9px; padding: 5px 10px; }
+.about-bio-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.about-bio-list li { position: relative; padding-inline-start: 16px; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.7; }
+.about-bio-list li::before { content: ''; position: absolute; inset-inline-start: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
