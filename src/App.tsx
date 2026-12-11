@@ -250,7 +250,6 @@ function Home({ go }: { go: Go }) {
             <span className="tcard-eyebrow">Step By Step Academy</span>
             <b>مستر عبدالرحمن علي</b>
             <span><span className="role-wrap"><span>مدرس لغة إنجليزية</span><span className="role-en" dir="ltr">From scratch to fluency 🚀</span></span></span>
-            <a className="tcard-num" href={`tel:${phone.tel}`} dir="ltr">{phone.display}</a>
           </div>
           <div className="tcard-btns">
             <button type="button" onClick={() => go({ k: 'about' })}>نبذة مختصرة</button>
@@ -442,8 +441,6 @@ function Contact({ go }: { go: Go }) {
         <img src={portrait} alt="مستر عبدالرحمن" style={{ width: 92, height: 92, borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--gold)' }} />
         <div style={{ fontSize: 17, fontWeight: 900, color: 'var(--navy)', marginTop: 10 }}>مستر عبدالرحمن علي</div>
         <div style={{ fontSize: 12.5, color: 'var(--muted)', fontWeight: 700 }}><span className="role-wrap"><span>مدرس لغة إنجليزية</span><span className="role-en" dir="ltr">From scratch to fluency 🚀</span></span></div>
-        <div className="num" dir="ltr" style={{ fontSize: 24, fontWeight: 900, color: 'var(--navy)', margin: '14px 0 4px', letterSpacing: '.02em' }}>{phone.display}</div>
-        <div style={{ fontSize: 11.5, color: 'var(--soft)', fontWeight: 700, marginBottom: 14 }}>واتساب ومكالمات</div>
         <div style={{ display: 'flex', gap: 9, justifyContent: 'center', flexWrap: 'wrap' }}>
           <a className="btn-gold" href={`tel:${phone.tel}`} style={{ boxShadow: 'none' }}>اتصال</a>
           <a className="btn-outline" href={phone.wa} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>واتساب</a>
