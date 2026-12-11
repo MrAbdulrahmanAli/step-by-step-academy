@@ -125,7 +125,6 @@ const NAV: [string, string][] = [
   ['about', 'About Us'],
   ['courses', 'Courses'],
   ['groups', 'Our Groups'],
-  ['quizzes', 'Results'],
   ['contact', 'Contact'],
 ];
 
@@ -230,7 +229,6 @@ function SiteFooter({ go }: { go: Go }) {
           <h4>تواصل</h4>
           <a href={`tel:${phone.tel}`} className="num" dir="ltr">{phone.display}</a>
           <a href={phone.wa} target="_blank" rel="noreferrer">واتساب</a>
-          <button type="button" onClick={() => go({ k: 'quizzes' })}>لوحة التقييمات</button>
           <button type="button" onClick={() => go({ k: 'courses' })}>الدروس</button>
         </div>
       </div>
@@ -814,7 +812,6 @@ function About({ go }: { go: Go }) {
         <div className="mini-card"><div className="ico"><Icon n="book" size={17} /></div><h3>شرح الدرس</h3><p>برجراف الدرس بالإنجليزي ومعاه ترجمته بالعربي في كل الدروس، وكلمات الدرس في الصفوف الابتدائية.</p></div>
         <div className="mini-card"><div className="ico"><Icon n="cal" size={17} /></div><h3>صفحات الكتاب</h3><p>صفحات كتاب الشرح مصورة وموجودة كاملة في صفحة كل صف.</p></div>
         <div className="mini-card"><div className="ico"><Icon n="check" size={17} /></div><h3>فيديو على يوتيوب</h3><p>فيديوهات الصف الخامس على يوتيوب، والكارت بيفتح الفيديو في تاب جديد.</p></div>
-        <div className="mini-card"><div className="ico"><Icon n="users" size={17} /></div><h3>لوحة التقييمات</h3><p>نتيجة الكويز بتتحفظ على جهازك، وبتقدر تبعتها في لينك يفتح تاني.</p></div>
       </div>
       <button type="button" onClick={() => go({ k: 'courses' })} className="sbs-back">شوف الصفوف والدروس</button>
     </div>
@@ -1380,7 +1377,6 @@ function QuizPage({ grade, lesson, go, addScore, quizKey }: { grade: Grade; less
           <div className="sbs-r-btns" style={{ marginTop: 14 }}>
             <button type="button" className="btn-gold" onClick={retry}>حاول تاني</button>
             <button type="button" onClick={() => go({ k: 'lesson', id: grade.id, n: lesson.n })} className="btn-outline">راجع الدرس</button>
-            <button type="button" onClick={() => go({ k: 'quizzes' })} className="btn-outline">لوحة التقييمات</button>
           </div>
         </div>
       </div>
