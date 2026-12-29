@@ -20954,7 +20954,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ]
         }
       ),
-      entries.map((g) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", onClick: () => go2({ k: "grade", id: g.id }), className: "gcard", style: { "--acc": g.accent }, children: [
+      entries.map((g) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", onClick: () => go2({ k: "grade", id: g.id, t: 2 }), className: "gcard", style: { "--acc": g.accent }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: `g-tile${g.tile.length > 1 ? " len2" : ""}`, children: g.tile }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "g-body", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: g.label }) }),
         g.lessons.length ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "g-count", children: g.lessons.length + " \u062F\u0631\u0633" }) : null
@@ -21028,7 +21028,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                     /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(WhatsAppIcon, {}),
                     "\u0648\u0627\u062A\u0633\u0627\u0628"
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "btn-lessons", onClick: () => go2({ k: "grade", id: g.id }), children: "\u0627\u0644\u062F\u0631\u0648\u0633" })
+                  /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "btn-lessons", onClick: () => go2({ k: "grade", id: g.id, t: 2 }), children: "\u0627\u0644\u062F\u0631\u0648\u0633" })
                 ] })
               ] })
             ] }, g.id);
@@ -21714,7 +21714,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }) });
   }
   function GradePage({ grade, go: go2, t, t2Open, onUnlock }) {
-    const term = t === 2 ? 2 : 1;
+    const term = 2;
     const unlocked = term === 2 && !!t2Open;
     const termLessons = term === 2 ? unlocked ? grade.term2 || [] : [] : grade.lessons;
     const [askCode, setAskCode] = (0, import_react30.useState)(false);
@@ -21780,7 +21780,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "courses" }, { replace: true }), className: "sbs-x", "aria-label": "\u0625\u063A\u0644\u0627\u0642", children: "\u2715" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sbs-terms", style: { ["--acc"]: grade.accent }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "sbs-term" + (term === 1 ? " on" : ""), onClick: () => go2({ k: "grade", id: grade.id }, { replace: true }), style: term === 1 ? { background: grade.accent } : void 0, children: "\u0627\u0644\u062A\u0631\u0645 \u0627\u0644\u0623\u0648\u0644" }),
+        /* @__PURE__ */ null,
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "sbs-term" + (term === 2 ? " on" : ""), onClick: () => go2({ k: "grade", id: grade.id, t: 2 }, { replace: true }), style: term === 2 ? { background: grade.accent } : void 0, children: "\u0627\u0644\u062A\u0631\u0645 \u0627\u0644\u062B\u0627\u0646\u064A" })
       ] }),
       term === 1 || g.lessons.length ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
@@ -21879,7 +21879,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "/" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "courses" }), children: "Courses" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "/" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id }), children: grade.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id , t: 2 }), children: grade.label }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "/" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0627\u0644\u0642\u0648\u0627\u0639\u062F" })
       ] }),
@@ -21903,7 +21903,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id }), className: "sbs-back", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id , t: 2 }), className: "sbs-back", children: [
         "\u0631\u062C\u0648\u0639 \u0644\u062F\u0631\u0648\u0633 ",
         grade.label
       ] })
@@ -22340,7 +22340,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "crumb", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "courses" }), children: "Courses" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "/" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id }), children: grade.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id , t: 2 }), children: grade.label }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "/" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0635\u0641\u062D\u0627\u062A \u0627\u0644\u0634\u0631\u062D" })
       ] }),
@@ -22366,7 +22366,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           imgs.length
         ] })
       ] }, src)) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id }), className: "sbs-back", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id , t: 2 }), className: "sbs-back", children: [
         "\u0631\u062C\u0648\u0639 \u0644\u062F\u0631\u0648\u0633 ",
         grade.label
       ] })
@@ -22394,7 +22394,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const total = qs.length;
     const norm = (x2) => x2.replace(/[\u2018\u2019`]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
     if (!total) {
-      return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "page", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id }), className: "sbs-back", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u062F\u0631\u0648\u0633" }) });
+      return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "page", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id , t: 2 }), className: "sbs-back", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u062F\u0631\u0648\u0633" }) });
     }
     const kind = cur.item.kind || "mc";
     function next() {
@@ -22471,13 +22471,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sbs-r-btns", style: { marginTop: 14 }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "btn-gold", onClick: retry, children: "\u062D\u0627\u0648\u0644 \u062A\u0627\u0646\u064A" }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id }), className: "btn-outline", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u062F\u0631\u0648\u0633" })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id , t: 2 }), className: "btn-outline", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u062F\u0631\u0648\u0633" })
         ] })
       ] }) });
     }
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "page", children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "crumb", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id }), children: grade.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id , t: 2 }), children: grade.label }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "/" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { children: [
           "\u0643\u0648\u064A\u0632 \u0627\u0644\u0648\u062D\u062F\u0629 ",
@@ -22589,7 +22589,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ok !== null ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sbs-fb", children: (ok ? "\u0635\u062D \xB7 " : "\u063A\u0644\u0637 \xB7 ") + (kind === "mc" || kind === "box" ? cur.item.explain : (cur.item.sentence || "") + " \xB7 " + cur.item.explain) }) : null
       ] }),
       ok !== null ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "sbs-next", onClick: next, children: index + 1 >= total ? "\u0634\u0648\u0641 \u0627\u0644\u0646\u062A\u064A\u062C\u0629" : "\u0627\u0644\u062A\u0627\u0644\u064A" }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id }), className: "sbs-back", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u062F\u0631\u0648\u0633" })
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id , t: 2 }), className: "sbs-back", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u062F\u0631\u0648\u0633" })
     ] });
   }
   function toHash(v) {
@@ -22651,7 +22651,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         const n = parseInt(parts[i + 1], 10);
         if (!isNaN(n)) return parts[i + 2] === "quiz" ? { k: "quiz", id: id2, n, t } : { k: "lesson", id: id2, n, t };
       }
-      return t ? { k: "grade", id: id2, t } : { k: "grade", id: id2 };
+      return { k: "grade", id: id2, t: 2 };
     }
     if (["about", "courses", "groups", "quizzes", "contact", "phonics", "grammar"].indexOf(parts[0]) >= 0) return { k: parts[0] };
     return { k: "home" };
@@ -22674,7 +22674,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sbs-journey-overlay", children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { ref: hostRef, className: "sbs-journey-host" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sbs-journey-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id }), children: "\u2190 \u0627\u0644\u0631\u062C\u0648\u0639 \u0644\u0645\u0648\u0642\u0639 Step By Step" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", onClick: () => go2({ k: "grade", id: grade.id , t: 2 }), children: "\u2190 \u0627\u0644\u0631\u062C\u0648\u0639 \u0644\u0645\u0648\u0642\u0639 Step By Step" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "Icons: Twemoji (CC-BY 4.0)" })
       ] })
     ] });
