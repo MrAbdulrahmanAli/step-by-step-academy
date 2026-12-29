@@ -33,16 +33,12 @@
    requests.set(id, result => { clearTimeout(timer); requests.delete(id); resolve(result); });
    send('request', {id, method, params});
  });
- const assetURL = value => {
-   const url = new URL(value, configuration.host + '/');
-   if (url.origin === configuration.host) url.searchParams.set('lease', lease);
-   return url.href;
- };
+ const assetURL = value => new URL(value, document.baseURI).href;
  // A link to one of the File's own files (an imported PDF, a copied public/ file) rather than a route; the gateway lists them, since a route can have a dot too, such as /day/11.05.
  const documents = new Set(configuration.documents);
  const fileLink = anchor => {
    try {
-     const url = new URL(anchor.getAttribute('href') || '', configuration.host + '/');
+     const url = new URL(anchor.getAttribute('href') || '', document.baseURI);
      return url.origin === configuration.host && documents.has(decodeURIComponent(url.pathname.slice(1))) ? url : null;
    } catch { return null; }
  };
@@ -60,7 +56,7 @@
  });
  window.fetch = async (input, init) => {
    const value = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
-   const url = new URL(value, configuration.host + '/');
+   const url = new URL(value, document.baseURI);
    if (url.origin !== configuration.host) return fetchOriginal(input, init);
    const request = new Request(assetURL(url.href), input instanceof Request ? input : init);
    const options = {...init, credentials:'omit'};
@@ -83,7 +79,7 @@
  const materializeStyle = async css => {
    const replacements = new Map();
    await Promise.all([...css.matchAll(/url\(["']?([^)'"\s]+)["']?\)/g)].map(async ([, value]) => {
-     const url = new URL(value, configuration.host + '/');
+     const url = new URL(value, document.baseURI);
      if (value.startsWith('#') || url.origin !== configuration.host) return;
      const fragment = url.hash; url.hash = ''; url.searchParams.delete('lease');
      replacements.set(value, await styleAsset(url.href) + fragment);
@@ -99,7 +95,7 @@
    if (hint && element.style.aspectRatio === hint.ratio) element.style.setProperty('aspect-ratio', hint.previous, hint.priority);
    imageRatioHints.delete(element);
    if (!source || element.srcset || element.parentElement?.tagName === 'PICTURE') return;
-   const url = new URL(source, configuration.host + '/');
+   const url = new URL(source, document.baseURI);
    if (url.origin !== configuration.host) return;
    url.searchParams.delete('lease');
    if (element.complete && element.naturalWidth > 0) {
@@ -119,7 +115,7 @@
    if (element instanceof HTMLImageElement) { if (element.loading === 'lazy') element.loading = 'eager'; reserveImageSpace(element); element.toggleAttribute('data-instinct-loading', !element.complete); }
    if (element instanceof HTMLAnchorElement) {
      try {
-       const url = new URL(element.getAttribute('href') || '', configuration.host + '/');
+       const url = new URL(element.getAttribute('href') || '', document.baseURI);
        if ((url.origin !== configuration.host && ['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol)) || fileLink(element)) {
          element.target = '_blank';
          element.rel = 'noopener noreferrer';
@@ -134,7 +130,7 @@
        if (current.url) URL.revokeObjectURL(current.url); media.delete(element);
      }
      if (!value || value.startsWith('#')) continue;
-     const url = new URL(value, configuration.host + '/');
+     const url = new URL(value, document.baseURI);
      if (url.origin !== configuration.host || element instanceof HTMLAnchorElement) continue;
      if (attribute === 'src' && (element instanceof HTMLMediaElement || element instanceof HTMLSourceElement && element.parentElement instanceof HTMLMediaElement)) {
        if (current?.source === value) {
@@ -223,7 +219,7 @@
    if (!(event.target instanceof HTMLImageElement)) return;
    const element = event.target;
    element.removeAttribute('data-instinct-loading');
-   const failed = new URL(element.currentSrc || element.src, configuration.host + '/');
+   const failed = new URL(element.currentSrc || element.src, document.baseURI);
    if (failed.origin !== configuration.host) return;
    const source = new URL(failed); source.searchParams.delete('lease');
    if (imageRetries.get(element) === source.href) return;
@@ -285,7 +281,7 @@
    if (!configuration.hasStyles) return;
    const requested = window.fetch('main.css');
    // The gateway names the files main.css loads, so they are on their way before the stylesheet has arrived. They are asked for after the script and the stylesheet, which a browser that sends six requests at a time would otherwise hold behind them. The stylesheet waits on these same fetches, and a failed one fails it as before; the catch only keeps that failure from being reported twice.
-   for (const name of configuration.styleAssets || []) styleAsset(new URL(name, configuration.host + '/').href).catch(() => {});
+   for (const name of configuration.styleAssets || []) styleAsset(new URL(name, document.baseURI).href).catch(() => {});
    const response = await requested;
    if (!response.ok) throw new Error('Styles unavailable');
    const css = await materializeStyle(await response.text());
